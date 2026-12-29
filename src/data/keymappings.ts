@@ -95,6 +95,14 @@ const GAME_OVERRIDES: Record<string, Partial<KeyMapping>> = {
   "space-cadet": {
     ...PINBALL,
   },
+  "deep-space-pinball": {
+    ...PINBALL,
+    upAction: "Nudge",
+    downAction: "Launch (hold)",
+    aAction: "Launch (hold)",
+    start: "Enter", startAction: "Launch (hold)",
+    select: "P", selectAction: "Pause",
+  },
   outrun: {
     a: "Z", aAction: "Accelerate",
     b: "X", bAction: "Brake",

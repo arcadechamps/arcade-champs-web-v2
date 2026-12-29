@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#070c1a" />
+    <title>Pinball - By Arcade Champs</title>
+    <meta name="description" content="An original space pinball game by Arcade Champs, playable in the browser on phones and computers." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='22' fill='%23E8A03A'/><path d='M12 38h40' stroke='%23C8522C' stroke-width='7'/><ellipse cx='32' cy='32' rx='31' ry='9' fill='none' stroke='%23F2E4C6' stroke-width='4' transform='rotate(-18 32 32)'/></svg>" />
+    <script type="module" crossorigin src="./assets/index-Bb-wbe3E.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D-eUBIuV.css">
+  </head>
+  <body>
+    <div id="app" class="landscape">
+      <div id="stage">
+        <canvas id="game"></canvas>
+        <div id="touch" aria-hidden="true"></div>
+        <div id="popups" aria-hidden="true"></div>
+        <div id="banner" role="status" aria-live="polite"></div>
+      </div>
+
+      <div id="hud" class="hidden">
+        <div id="left">
+          <div class="brand">Arcade<br />Champs<small>Pinball: Deep Space</small><i class="stripes"></i></div>
+          <div class="card mission">
+            <h4>Mission</h4>
+            <div id="mission">-</div>
+            <div class="bar"><i id="missionBar"></i></div>
+          </div>
+          <div class="card rank">
+            <h4>Rank</h4>
+            <div id="rank">Recruit</div>
+            <div id="rankLamps" class="lamps"></div>
+          </div>
+          <div class="card energy">
+            <h4>Multiball energy <span id="energyPct">0%</span></h4>
+            <div class="bar"><i id="energyBar"></i></div>
+          </div>
+        </div>
+        <div id="right">
+          <div class="score"><h4>Player 1</h4><div id="reels" class="reels" role="img" aria-label="Score"></div></div>
+          <div class="card ball"><h4>Ball</h4><div><span id="ball">1</span>/3</div></div>
+          <div class="card bonus"><h4>Bonus</h4><div id="mult">x1</div></div>
+          <div class="card combo"><h4>Combo</h4><div id="combo">x1</div></div>
+          <div class="card jackpot"><h4>Jackpot</h4><div id="jackpot">0</div></div>
+          <div class="card best"><h4>Best score</h4><div id="best">0</div></div>
+          <div id="powers" aria-live="polite"></div>
+          <div class="card keys">
+            <h4>Controls</h4>
+            <p>Left flipper <kbd>Z</kbd></p>
+            <p>Right flipper <kbd>/</kbd></p>
+            <p>Launch (hold) <kbd>Space</kbd></p>
+            <p>Nudge <kbd>X</kbd></p>
+            <p>Pause <kbd>P</kbd></p>
+          </div>
+        </div>
+        <div id="msg"></div>
+        <button id="pauseBtn" aria-label="Pause"><i></i><i></i></button>
+      </div>
+
+      <div id="controls" class="hidden">
+        <button id="btnLeft" class="pad" aria-label="Left flipper"><svg viewBox="0 0 48 48"><path d="M10 13a7 7 0 0 1 9-1l20 17a4 4 0 0 1-4 6L11 25a7 7 0 0 1-1-12z" fill="#6E2217" /><circle cx="14.5" cy="18.5" r="2.6" fill="#F2E4C6" /></svg></button>
+        <button id="btnLaunch" class="pad small launch"><svg viewBox="0 0 48 48"><path d="M24 5c6 5 8 12 8 19l5 7v7l-8-4H19l-8 4v-7l5-7c0-7 2-14 8-19z" fill="#6E2217" /><circle cx="24" cy="20" r="4" fill="#F2E4C6" /><path d="M20 37h8l-4 7z" fill="#C8522C" /></svg><span>Launch</span></button>
+        <button id="btnNudge" class="pad small nudge"><svg viewBox="0 0 48 48"><path d="M24 7l10 11h-6v12h6L24 41 14 30h6V18h-6z" fill="#13294B" /></svg><span>Nudge</span></button>
+        <button id="btnRight" class="pad" aria-label="Right flipper"><svg viewBox="0 0 48 48" style="transform: scaleX(-1)"><path d="M10 13a7 7 0 0 1 9-1l20 17a4 4 0 0 1-4 6L11 25a7 7 0 0 1-1-12z" fill="#6E2217" /><circle cx="14.5" cy="18.5" r="2.6" fill="#F2E4C6" /></svg></button>
+      </div>
+
+      <section id="splash" class="screen visible">
+        <div class="logo">
+          <div class="chrome"></div>
+          <h1>Pinball</h1>
+          <i class="stripes"></i>
+          <p>By Arcade Champs</p>
+        </div>
+        <div class="status" id="splashStatus">Loading the table</div>
+      </section>
+
+      <section id="menu" class="screen">
+        <div class="panel">
+          <h1 class="title">Pinball</h1>
+          <p class="sub">Deep Space, by Arcade Champs</p>
+          <i class="stripes"></i>
+          <button data-action="play" class="primary">Play</button>
+          <button data-action="howto">How to play</button>
+          <button data-action="settings">Settings</button>
+          <p class="best-line">Best score <span id="menuBest">0</span></p>
+        </div>
+      </section>
+
+      <section id="howto" class="screen">
+        <div class="panel wide">
+          <h2>How to play</h2>
+          <div class="cols">
+            <div>
+              <h3>Phone</h3>
+              <p>Use the round flipper buttons, or tap the left or right half of the table. Hold Launch and let go to fire the ball. Nudge gives the table a push.</p>
+            </div>
+            <div>
+              <h3>Computer</h3>
+              <p>Z or ← for the left flipper, / or → for the right. Hold Space and let go to launch. X nudges, P pauses.</p>
+            </div>
+          </div>
+          <h3>What to shoot</h3>
+          <ul>
+            <li><b>NOVA lanes</b> at the top: light all four to raise the bonus, up to x5. The flippers move the lit letters. A flashing lane on launch is a skill shot.</li>
+            <li><b>Slingshot ramp</b>: a hard shot from the left flipper. The wire track brings the ball back.</li>
+            <li><b>Wormholes</b>: go in one, come out of the other. <b>Dock</b>: land on the space station's pad.</li>
+            <li><b>Asteroid belt</b>: knock down all three for a power-up. <b>Shields</b>: hit all three to arm the kickback.</li>
+            <li>Every hit lights the planet's ring. When it is full, the ramp or the dock starts <b>multiball</b> and jackpots.</li>
+            <li>Finish missions to rank up. Too many nudges close together will tilt the table.</li>
+          </ul>
+          <h3>Power-ups: roll over the badge</h3>
+          <div id="powerList" class="power-list"></div>
+          <button data-action="back" class="primary">Back</button>
+        </div>
+      </section>
+
+      <section id="settings" class="screen">
+        <div class="panel">
+          <h2>Settings</h2>
+          <label class="toggle"><input type="checkbox" id="setSfx" /> Sound effects</label>
+          <label class="toggle"><input type="checkbox" id="setMusic" /> Music</label>
+          <label class="toggle"><input type="checkbox" id="setShake" /> Screen shake</label>
+          <label class="toggle"><input type="checkbox" id="setFlash" /> Flashing lights</label>
+          <label class="toggle"><input type="checkbox" id="setVibrate" /> Vibration (Android)</label>
+          <label class="toggle"><input type="checkbox" id="setQuality" /> High quality graphics</label>
+          <button data-action="back" class="primary">Back</button>
+        </div>
+      </section>
+
+      <section id="pause" class="screen">
+        <div class="panel">
+          <h2>Paused</h2>
+          <button data-action="resume" class="primary">Resume</button>
+          <button data-action="restart">Restart</button>
+          <button data-action="settings">Settings</button>
+          <button data-action="menu">Main menu</button>
+        </div>
+      </section>
+
+      <section id="over" class="screen">
+        <div class="panel">
+          <h2>Game over</h2>
+          <div class="final" id="finalScore">0</div>
+          <div id="newBest" class="new-best hidden">New best score!</div>
+          <p class="best-line">Rank <span id="finalRank">Recruit</span></p>
+          <p class="best-line">Best <span id="overBest">0</span></p>
+          <p class="site-only">In a contest, press End my Game to send this score. Playing again starts from 0.</p>
+          <button data-action="play" class="primary">Play again</button>
+          <button data-action="menu">Main menu</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

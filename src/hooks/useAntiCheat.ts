@@ -38,6 +38,7 @@ const DEFAULT_CONFIG = {
 // ── Per-game overrides ───────────────────────────────────────────────
 const GAME_CONFIGS: Record<string, Partial<typeof DEFAULT_CONFIG>> = {
   "space-cadet": { maxAPS: 20 },
+  "deep-space-pinball": { maxAPS: 20 },
   "tetris": { minInputsForScore: 30 },
   "inthunt": { maxAPS: 25, minInputsForScore: 20 },
   "opwolf": { maxAPS: 25, minInputsForScore: 15 },

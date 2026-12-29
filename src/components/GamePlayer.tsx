@@ -3,6 +3,7 @@ import { Maximize2, Minimize2, StopCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import RecordRTC from "recordrtc";
+import { GAMES } from "@/data/games-config";
 
 const STORAGE_BASE =
   `https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co/storage/v1/object/public/game-roms`;
@@ -74,6 +75,9 @@ const GamePlayer = forwardRef<GamePlayerHandle, GamePlayerProps>(
       core === "custom"
         ? `/${romPath}`
         : `/game-frame.html?rom=${encodeURIComponent(romUrl)}&core=${encodeURIComponent(core)}&title=${encodeURIComponent(title)}&fileName=${encodeURIComponent(romFileName)}${bios ? `&bios=${encodeURIComponent(isLocalRom && !bios.startsWith('http') ? `/${bios}` : bios)}` : ''}`;
+
+    const tallOnPhones = GAMES.some((g) => g.rom === romPath && g.tallOnPhones);
+    const frameSize = tallOnPhones ? "h-[76dvh] md:h-auto md:aspect-video" : "aspect-video";
 
     // Recording promise resolver
     const recordingResolverRef = useRef<((file: File | null) => void) | null>(null);
@@ -452,7 +456,7 @@ const GamePlayer = forwardRef<GamePlayerHandle, GamePlayerProps>(
         </div>
         <div
           ref={gameAreaRef}
-          className={`w-full bg-background/50 ${isFullscreen ? "flex-1" : "aspect-video"}`}
+          className={`w-full bg-background/50 ${isFullscreen ? "flex-1" : frameSize}`}
         >
           <iframe
             ref={iframeRef}

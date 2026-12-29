@@ -6,6 +6,8 @@ export interface GameConfig {
   description: string;
   bios?: string;
   inputMethod?: 'controller' | 'keyboard';
+  /** The game has its own upright layout and touch buttons: give it a tall frame on phones. */
+  tallOnPhones?: boolean;
 }
 
 export const GAMES: GameConfig[] = [
@@ -16,6 +18,15 @@ export const GAMES: GameConfig[] = [
     core: 'custom',
     description: 'The Windows classic pinball game',
     inputMethod: 'keyboard',
+  },
+  {
+    id: 'deep-space-pinball',
+    title: 'Pinball: Deep Space',
+    rom: 'pinball-by-arcade-champs-v1/index.html',
+    core: 'custom',
+    description: 'Our own space pinball: ramps, wormholes, power-ups and multiball',
+    inputMethod: 'keyboard',
+    tallOnPhones: true,
   },
   {
     id: 'inthunt',

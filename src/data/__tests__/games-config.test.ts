@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { GAMES, getGameConfig } from "../games-config";
 
@@ -13,6 +14,12 @@ describe("getGameConfig", () => {
     const game = getGameConfig("space-cadet");
     expect(game).toBeDefined();
     expect(game!.core).toBe("custom");
+  });
+
+  it("finds our own pinball, served from the public folder", () => {
+    const game = getGameConfig("deep-space-pinball");
+    expect(game!.core).toBe("custom");
+    expect(existsSync(`public/${game!.rom}`)).toBe(true);
   });
 
   it("returns undefined for an unknown slug", () => {
